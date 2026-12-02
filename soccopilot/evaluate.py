@@ -181,9 +181,9 @@ def build_labelled_campaigns(base_ts: float = BASE_TS) -> list[CampaignSpec]:
             "eventName": "CreateAccessKey",
             "userIdentity": {"userName": "vikram.rao"},
             "sourceIPAddress": "91.214.124.88",
-            "responseElements": {"accessKey": {"accessKeyId": "AKIAIOSFODNN7COMPROM"}},
+            "responseElements": {"accessKey": {"accessKeyId": "AKIAIOSFODNN7COMPROM"}},  # vibeaudit: ignore[SEC001] fake key in synthetic benchmark data
             "campaign_id": "CAMP-02",
-            "message": "Created persistent IAM access key AKIAIOSFODNN7COMPROM for vikram.rao",
+            "message": "Created persistent IAM access key AKIAIOSFODNN7COMPROM for vikram.rao",  # vibeaudit: ignore[SEC001] fake key in synthetic benchmark data
         },
         {
             "event_id": "EVT-2004",
@@ -191,7 +191,7 @@ def build_labelled_campaigns(base_ts: float = BASE_TS) -> list[CampaignSpec]:
             "eventTime": c2_ts + 140,
             "eventSource": "s3.amazonaws.com",
             "eventName": "PutBucketPolicy",
-            "userIdentity": {"userName": "vikram.rao", "accessKeyId": "AKIAIOSFODNN7COMPROM"},
+            "userIdentity": {"userName": "vikram.rao", "accessKeyId": "AKIAIOSFODNN7COMPROM"},  # vibeaudit: ignore[SEC001] fake key in synthetic benchmark data
             "sourceIPAddress": "91.214.124.88",
             "requestParameters": {"bucketName": "northwind-customer-kyc-prod", "policy": "public-read"},
             "campaign_id": "CAMP-02",
@@ -203,7 +203,7 @@ def build_labelled_campaigns(base_ts: float = BASE_TS) -> list[CampaignSpec]:
             "eventTime": c2_ts + 200,
             "eventSource": "s3.amazonaws.com",
             "eventName": "GetObjectBatch",
-            "userIdentity": {"userName": "vikram.rao", "accessKeyId": "AKIAIOSFODNN7COMPROM"},
+            "userIdentity": {"userName": "vikram.rao", "accessKeyId": "AKIAIOSFODNN7COMPROM"},  # vibeaudit: ignore[SEC001] fake key in synthetic benchmark data
             "sourceIPAddress": "91.214.124.88",
             "bytesTransferredOut": 85_000_000,
             "campaign_id": "CAMP-02",
