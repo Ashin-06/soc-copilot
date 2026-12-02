@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soc-copilot"
-version = "1.0.0"
+version = "1.0.1"
 description = "SOC copilot for a digital bank: detection, security-fraud correlation, privacy-scrubbed AI triage and two-person playbooks"
 readme = "README.md"
 requires-python = ">=3.12"
