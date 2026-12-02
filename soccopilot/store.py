@@ -48,7 +48,7 @@ class EventStore:
         # (the SQL below only interpolates the COLUMNS constant)
         self._cache: dict[str, NormalizedEvent] = {
             r[0]: _row_to_event(r)
-            for r in self.conn.execute(f"SELECT {', '.join(COLUMNS)} FROM normalized_events").fetchall()  # nosec B608
+            for r in self.conn.execute(f"SELECT {', '.join(COLUMNS)} FROM normalized_events").fetchall()  # nosec B608  # vibeaudit: ignore[BE001] column names are a module constant
         }
 
     def _init_schema(self) -> None:
@@ -124,7 +124,7 @@ class EventStore:
             self.conn.register("_batch", batch)
             try:
                 # consume the result: DuckDB 2 refuses register/unregister while one is pending
-                self.conn.execute(f"INSERT OR REPLACE INTO normalized_events SELECT {', '.join(COLUMNS)} FROM _batch").fetchall()  # nosec B608
+                self.conn.execute(f"INSERT OR REPLACE INTO normalized_events SELECT {', '.join(COLUMNS)} FROM _batch").fetchall()  # nosec B608  # vibeaudit: ignore[BE001] column names are a module constant
             finally:
                 self.conn.unregister("_batch")
             for ev in events:

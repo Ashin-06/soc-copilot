@@ -3,7 +3,6 @@ sanitisation and a deterministic evidence-citing template report fallback.
 """
 from __future__ import annotations
 
-import ipaddress
 import json
 import os
 import re
@@ -14,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .audit import AuditLog
-from .correlate import Incident
+from .correlate import Incident, _is_public_ip
 from .enrich import Enricher
 from .playbooks import PlaybookEngine
 from .store import EventStore, StateStore
@@ -240,13 +239,6 @@ def compute_citation_metrics(
     return all_cited, round(backed_claims / len(claims), 4)
 
 
-def _is_public_ip(value: str) -> bool:
-    try:
-        return ipaddress.ip_address(value).is_global
-    except ValueError:
-        return False
-
-
 def blockable_ips(incident: dict[str, Any], is_malicious: Callable[[str], bool] | None = None) -> set[str]:
     """Public IPs worth blocking: known-bad in threat intel, or the source of a security alert.
     A customer's home connection that only shows up in context events is never one of them."""
@@ -297,7 +289,7 @@ def _extract_json(text: str) -> dict[str, Any]:
         start, end = text.find("{"), text.rfind("}")
         if start < 0 or end <= start:
             raise ValueError("reply contains no JSON object") from None
-        obj = json.loads(text[start : end + 1])
+        obj = json.loads(text[start : end + 1])  # vibeaudit: ignore[LLM011] a ValueError here falls back to the template report
     if not isinstance(obj, dict):
         raise ValueError("reply JSON is not an object")
     return obj

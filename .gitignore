@@ -7,3 +7,4 @@ results/*
 !results/real_data.json
 .env
 .coverage
+.venv/
