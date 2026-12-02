@@ -2,6 +2,15 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.0.1 — 2026-12-02
+
+### Fixed
+- The web console escapes every API value it writes as HTML.
+- opentelemetry-api pinned to 1.45.2; 1.45.1 has CVE-2026-126360.
+
+### Changed
+- CI runs on Linux, Windows and macOS, runs the built-in benchmark, and scans with vibeaudit.
+
 ## 1.0.0 — 2026-11-02
 
 ### Added
